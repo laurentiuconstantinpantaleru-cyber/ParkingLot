@@ -1,32 +1,34 @@
-package com.parking.parkinglot.servlets;
-import jakarta.annotation.security.DeclareRoles;
+package com.parking.parkinglot.servlets.cars;
+
 import com.parking.parkinglot.common.CarDto;
 import com.parking.parkinglot.ejb.CarsBean;
+import jakarta.annotation.security.DeclareRoles;
 import jakarta.inject.Inject;
-import jakarta.servlet.*;
-import jakarta.servlet.http.*;
+import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.*;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
-import jakarta.servlet.annotation.*;
 
 @DeclareRoles({"READ_CARS", "WRITE_CARS"})
 @ServletSecurity(value = @HttpConstraint(rolesAllowed = {"READ_CARS"}),
         httpMethodConstraints = {@HttpMethodConstraint(value = "POST", rolesAllowed = {"WRITE_CARS"})})
-
 @WebServlet(name = "Cars", value = "/Cars")
 public class Cars extends HttpServlet {
+
     @Inject
-    CarsBean    carsBean;
+    CarsBean carsBean;
+
     @Override
-    protected void doGet(HttpServletRequest request, HttpServletResponse response)
-            throws ServletException, IOException {
-        List<CarDto> cars=carsBean.findAllCars();
-        request.setAttribute("cars",cars);
-        request.setAttribute("numberOfFreeParkingSpots", 10);
-        request.getRequestDispatcher("/WEB-INF/pages/cars.jsp").forward(request,response);
+    protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+        List<CarDto> cars = carsBean.findAllCars();
+        request.setAttribute("cars", cars);
+        request.setAttribute("numberOfFreeParkingSpots", 10 - cars.size());
+        request.getRequestDispatcher("/WEB-INF/pages/cars/cars.jsp").forward(request, response);
     }
 
     @Override
@@ -41,5 +43,4 @@ public class Cars extends HttpServlet {
         }
         response.sendRedirect(request.getContextPath() + "/Cars");
     }
-
 }

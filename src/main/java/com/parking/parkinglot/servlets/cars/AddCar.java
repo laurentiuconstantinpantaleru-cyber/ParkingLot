@@ -1,5 +1,4 @@
-package com.parking.parkinglot.servlets;
-import jakarta.annotation.security.DeclareRoles;
+package com.parking.parkinglot.servlets.cars;
 import com.parking.parkinglot.common.UserDto;
 import com.parking.parkinglot.ejb.CarsBean;
 import com.parking.parkinglot.ejb.UsersBean;

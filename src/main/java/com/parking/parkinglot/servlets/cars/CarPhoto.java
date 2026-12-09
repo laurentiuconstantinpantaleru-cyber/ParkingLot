@@ -1,5 +1,6 @@
-package com.parking.parkinglot.entities;
+package com.parking.parkinglot.servlets.cars;
 
+import com.parking.parkinglot.entities.Car;
 import jakarta.persistence.*;
 
 @Entity
