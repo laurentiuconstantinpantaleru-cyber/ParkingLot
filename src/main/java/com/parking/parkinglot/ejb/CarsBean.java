@@ -1,7 +1,7 @@
 package com.parking.parkinglot.ejb;
 import com.parking.parkinglot.common.CarDto;
 import com.parking.parkinglot.common.CarPhotoDto;
-import com.parking.parkinglot.entities.CarPhoto;
+import com.parking.parkinglot.servlets.cars.CarPhoto;
 import com.parking.parkinglot.entities.User;
 import jakarta.ejb.EJBException;
 import jakarta.ejb.Stateless;

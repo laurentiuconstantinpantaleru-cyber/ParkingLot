@@ -1,5 +1,4 @@
-package com.parking.parkinglot.servlets;
-import jakarta.annotation.security.DeclareRoles;
+package com.parking.parkinglot.servlets.cars;
 import com.parking.parkinglot.common.CarDto;
 import com.parking.parkinglot.common.UserDto;
 import com.parking.parkinglot.ejb.CarsBean;
@@ -8,7 +7,7 @@ import jakarta.inject.Inject;
 import jakarta.servlet.*;
 import jakarta.servlet.http.*;
 import jakarta.servlet.annotation.*;
-import jakarta.servlet.annotation.*;
+
 import java.io.IOException;
 import java.util.List;
 @ServletSecurity(value = @HttpConstraint(rolesAllowed = {"WRITE_CARS"}))
